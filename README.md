@@ -28,11 +28,11 @@ I used to follow various Telegram channels and groups for news, shopping deals, 
 <!-- prettier-ignore -->
 | Service | Technology | Port | Purpose |
 |---|---|---|---|
-| `opensearch-node` | OpenSearch 2.18 | 9200 | Primary database |
+| `opensearch-node` | OpenSearch 3.10 | 9200 | Primary database |
 | `opensearch-dashboards` | OpenSearch Dashboards | 5601 | Database admin UI |
-| `telegram-service` | Python 3.13 / Flask | 5099 | Telegram API bridge |
-| `backend-service` | Node.js 22 / Express 5 / TypeScript | 5098 | REST API |
-| `scripts` | Python 3.13 | — | Background jobs (crawl + notify) |
+| `telegram-service` | Python 3.14 / Flask | 5099 | Telegram API bridge |
+| `backend-service` | Node.js 26 / Express 5 / TypeScript | 5098 | REST API |
+| `scripts` | Python 3.14 | — | Background jobs (crawl + notify) |
 | `frontend` | React 19 / Nginx | 3400 | Admin dashboard |
 
 ## Prerequisites

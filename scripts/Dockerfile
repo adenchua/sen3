@@ -1,11 +1,16 @@
-FROM python:3.13.15-alpine
+FROM python:3.14.11-alpine
 
 WORKDIR /app/scripts
 
+# upgrade OS packages to pick up security fixes newer than the base image
+RUN apk upgrade --no-cache
+
 COPY ./scripts/requirements.txt .
 
-RUN pip3 install --upgrade pip && \
-    pip3 install --no-cache-dir -r requirements.txt
+# pip is not needed at runtime and bundles its own vulnerable dependencies
+RUN pip3 install --no-cache-dir --upgrade pip && \
+    pip3 install --no-cache-dir -r requirements.txt && \
+    pip3 uninstall -y pip
 
 COPY ./scripts .
 

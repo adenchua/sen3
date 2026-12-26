@@ -10,21 +10,21 @@ Six Docker services work together:
 
 | Service                 | Tech                   | Port | Purpose                          |
 | ----------------------- | ---------------------- | ---- | -------------------------------- |
-| `opensearch-node`       | OpenSearch 2.18        | 9200 | Primary database                 |
+| `opensearch-node`       | OpenSearch 3.10        | 9200 | Primary database                 |
 | `opensearch-dashboards` | OpenSearch Dashboards  | 5601 | DB admin UI                      |
-| `telegram-service`      | Python 3.13 / Flask    | 5099 | Telegram API bridge              |
-| `backend-service`       | Node.js 22 / Express 5 | 5098 | REST API                         |
-| `scripts`               | Python 3.13            | —    | Background jobs (crawl + notify) |
+| `telegram-service`      | Python 3.14 / Flask    | 5099 | Telegram API bridge              |
+| `backend-service`       | Node.js 26 / Express 5 | 5098 | REST API                         |
+| `scripts`               | Python 3.14            | —    | Background jobs (crawl + notify) |
 | `frontend`              | React 19 / Nginx       | 3400 | Admin dashboard                  |
 
 Services start in dependency order via Docker health checks. `scripts` waits for all other services to be healthy before running.
 
 ## Tech Stack
 
-- **Backend**: Node.js 22, Express 5, TypeScript 5.7, OpenSearch Client 3
-- **Frontend**: React 19, Vite 6, MUI 7, TanStack Query 5, React Router 7, Recharts
-- **Python services**: Python 3.13, python-telegram-bot 22, HTTPX
-- **Database**: OpenSearch 2.18 (replaces Elasticsearch)
+- **Backend**: Node.js 26, Express 5, TypeScript 6, OpenSearch Client 3
+- **Frontend**: React 19, Vite 8, MUI 9, TanStack Query 5, React Router 7, Recharts
+- **Python services**: Python 3.14, python-telegram-bot 22, HTTPX
+- **Database**: OpenSearch 3.10 (replaces Elasticsearch)
 - **Infrastructure**: Docker + Docker Compose
 
 ## Project Structure

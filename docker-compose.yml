@@ -31,7 +31,7 @@ services:
 
 
   opensearch-dashboards:
-    image: opensearchproject/opensearch-dashboards:${OPENSEARCH_VERSION}
+    image: opensearchproject/opensearch-dashboards:${OPENSEARCH_DASHBOARDS_VERSION}
     ports:
       - ${OPENSEARCH_DASHBOARDS_PORT}:5601
     environment:

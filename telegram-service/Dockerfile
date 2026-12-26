@@ -1,14 +1,18 @@
-FROM python:3.13.15-alpine
+FROM python:3.14.11-alpine
 
 WORKDIR /app/telegram-service
 
+# upgrade OS packages to pick up security fixes newer than the base image
 # need curl command for healthcheck
-RUN apk add --no-cache curl
+RUN apk upgrade --no-cache && \
+    apk add --no-cache curl
 
 COPY ./telegram-service/requirements.txt .
 
-RUN pip3 install --upgrade pip && \
-    pip3 install --no-cache-dir -r requirements.txt
+# pip is not needed at runtime and bundles its own vulnerable dependencies
+RUN pip3 install --no-cache-dir --upgrade pip && \
+    pip3 install --no-cache-dir -r requirements.txt && \
+    pip3 uninstall -y pip
 
 COPY ./telegram-service .
 

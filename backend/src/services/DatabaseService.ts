@@ -37,7 +37,8 @@ export default class DatabaseService {
   private processHitsResponse<T>(searchResponse: Search_ResponseBody): Array<DatabaseDocument<T>> {
     const result = searchResponse.hits.hits.map((hit) => {
       return {
-        _id: hit._id,
+        // typed as optional by the client, but always present on top-level search hits
+        _id: hit._id!,
         ...(hit._source as T),
       };
     });
